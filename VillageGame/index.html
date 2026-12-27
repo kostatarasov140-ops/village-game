@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Деревня, которой нет</title>
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="menu-open">
+  <main class="game">
+    <header class="topbar">
+      <div>
+        <p class="eyebrow">МИСТИЧЕСКАЯ ВИЗУАЛЬНАЯ НОВЕЛЛА</p>
+        <h1>Деревня, которой нет</h1>
+      </div>
+      <div class="top-actions">
+        <button id="voiceBtn" class="small">🔊 Озвучка: вкл.</button>
+        <button id="saveBtn" class="small">Сохранить</button>
+        <button id="loadBtn" class="small">Загрузить</button>
+        <button id="journalBtn" class="small journal-button">✧ Дневник</button>
+        <button id="pauseBtn" class="small pause-button" aria-label="Пауза">Ⅱ Пауза</button>
+      </div>
+    </header>
+
+    <section class="scene" id="scene">
+      <div class="scene-overlay"></div>
+      <div class="chapter-transition" id="chapterTransition" aria-live="polite" aria-atomic="true">
+        <span>ГЛАВА 1</span>
+        <i></i>
+        <strong>Встреча</strong>
+        <i></i>
+        <small>ДЕРЕВНЯ, КОТОРОЙ НЕТ</small>
+      </div>
+      <div class="cast" id="cast">
+        <div class="sprite" data-name="Костя"><img src="assets/characters/kostya.png" alt="Костя"></div>
+        <div class="sprite" data-name="Артём"><img src="assets/characters/artem.png" alt="Артём"></div>
+        <div class="sprite" data-name="Соня"><img src="assets/characters/sonya.png" alt="Соня"></div>
+        <div class="sprite" data-name="Андрей"><img src="assets/characters/andrey.png" alt="Андрей"></div>
+        <div class="sprite" data-name="Дрюн"><img src="assets/characters/dryun.png" alt="Дрюн"></div>
+        <div class="sprite" data-name="Эдик"><img src="assets/characters/edik.png" alt="Эдик"></div>
+        <div class="sprite special-sprite" data-name="Хозяин"><img src="assets/characters/host.png" alt="Хозяин"></div>
+        <div class="sprite special-sprite phone-sprite" data-name="Телефон"><img src="assets/characters/phone.png" alt="Телефон"></div>
+      </div>
+      <div class="scene-caption" id="sceneCaption">Станция · вечер</div>
+    </section>
+
+    <section class="story-panel">
+      <div class="character-row">
+        <div class="speaker-wrap"><img id="portrait" class="portrait" src="assets/characters/artem.png" alt="Портрет героя"><span class="speaker" id="speaker">Артём</span></div>
+        <span class="chapter" id="chapter">Глава 1</span>
+      </div>
+      <p class="dialogue" id="dialogue"></p>
+      <div class="choices" id="choices"></div>
+      <button id="nextBtn" class="next">Далее <span>→</span></button>
+    </section>
+
+    <footer>
+      <span id="status">Память: 0 · Доверие: 0</span>
+      <button id="restartBtn" class="text-button">Начать заново</button>
+    </footer>
+  </main>
+  <div id="journalScreen" class="journal-screen" hidden><section class="journal-card" role="dialog" aria-modal="true"><div class="journal-heading"><div><p class="journal-kicker">ЛИЧНЫЕ ЗАПИСИ</p><h2>Дневник расследования</h2><p>Обрывки воспоминаний, которые удалось собрать.</p></div><button id="journalClose" class="journal-close" aria-label="Закрыть дневник">×</button></div><div id="journalEntries" class="journal-entries"></div><p class="journal-footnote">Некоторые ответы откроются только после новых встреч.</p></section></div>
+  <div id="minigameScreen" class="minigame-screen" hidden><div id="minigameHost" class="minigame-host"></div></div>
+  <div id="startScreen" class="start-screen">
+    <div class="start-card">
+      <p class="menu-kicker">МИСТИЧЕСКАЯ ВИЗУАЛЬНАЯ НОВЕЛЛА</p>
+      <h1>Деревня,<br><em>которой нет</em></h1>
+      <p class="menu-subtitle">Иногда дорога домой ведёт туда, чего не существует.</p>
+      <button id="newGameBtn" class="menu-option">Новая игра</button>
+      <button id="continueBtn" class="menu-option">Продолжить</button>
+      <button id="savesBtn" class="menu-option">Сохранения</button>
+      <button id="startSettingsBtn" class="menu-option">Настройки</button>
+      <button id="aboutBtn" class="menu-option">Об игре</button>
+      <button id="endingsBtn" class="menu-option">Концовки · ❔</button>
+      <section id="endingsPanel" class="save-panel endings-page" hidden><div class="save-panel-heading"><span class="save-icon">✧</span><div><h2>Книга концовок</h2><p>Открытые финалы сохраняются между запусками</p></div></div><div id="endingsList" class="endings-list"></div><button id="endingsBackBtn" class="menu-option save-back">← Назад в меню</button></section>
+      <section id="startSettingsPanel" class="save-panel settings-page" hidden><div class="save-panel-heading"><span class="save-icon">⚙</span><div><h2>Настройки игры</h2><p>Подстрой игру под себя</p></div></div><label class="setting-row"><input id="startVoice" type="checkbox" checked> Озвучка диалогов</label><label class="range-setting">Скорость текста <output id="speedValue">обычная</output><input id="textSpeed" type="range" min="1" max="5" value="3"></label><label class="range-setting">Размер текста <output id="fontValue">18 px</output><input id="textSize" type="range" min="14" max="24" value="18"></label><label class="setting-row"><input id="highContrast" type="checkbox"> Повышенный контраст</label><label class="setting-row"><input id="reduceMotion" type="checkbox"> Уменьшить анимации</label><label class="setting-row"><input id="cinematicSound" type="checkbox" checked> Звуковые акценты между главами</label><button id="settingsBackBtn" class="menu-option save-back">← Назад в меню</button></section>
+      <section id="aboutPanel" class="save-panel" hidden><div class="save-panel-heading"><span class="save-icon">✦</span><div><h2>Об игре</h2><p>Мистическая визуальная новелла</p></div></div><p class="about-copy">История о дороге, друзьях и деревне, которой, возможно, никогда не существовало. Твои решения влияют на отношения и ход путешествия.</p><button id="aboutBackBtn" class="menu-option save-back">← Назад в меню</button></section>
+      <section id="savesPanel" class="save-panel saves-page" hidden><div class="save-panel-heading"><span class="save-icon">✦</span><div><h2>Хроника путешествия</h2><p>Три независимых места для сохранения</p></div></div><div id="saveSlotsList" class="save-slots-list"></div><p class="save-note">Сохранения хранятся в этом браузере. Для каждого слота можно сохранить отдельный момент истории.</p><button id="backSavesBtn" class="menu-option save-back">← Назад в меню</button></section>
+    </div>
+  </div>
+  <div id="endingViewer" class="menu-backdrop" hidden><section class="menu-card ending-view-card" role="dialog" aria-modal="true"><h2 id="endingViewTitle">Концовка</h2><p id="endingViewText" class="ending-view-text"></p><button id="endingViewBack" class="menu-option">← К книге концовок</button></section></div>
+  <div id="pauseMenu" class="menu-backdrop" hidden>
+    <section class="menu-card" role="dialog" aria-modal="true" aria-labelledby="menuTitle">
+      <h2 id="menuTitle">Пауза</h2>
+      <button id="resumeBtn" class="menu-option">Продолжить</button>
+      <button id="menuSaveBtn" class="menu-option">Сохранить</button>
+      <button id="menuLoadBtn" class="menu-option">Загрузить</button>
+      <button id="settingsBtn" class="menu-option">Настройки</button>
+      <button id="mainMenuBtn" class="menu-option">В главное меню</button>
+      <div id="settingsPanel" class="settings-page pause-settings" hidden>
+        <label class="setting-row"><input id="menuVoice" type="checkbox" checked> Озвучка диалогов</label>
+        <label class="range-setting">Скорость текста <output id="pauseSpeedValue">обычная</output><input id="pauseTextSpeed" type="range" min="1" max="5" value="3"></label>
+        <label class="range-setting">Размер текста <output id="pauseFontValue">18 px</output><input id="pauseTextSize" type="range" min="14" max="24" value="18"></label>
+        <label class="setting-row"><input id="pauseHighContrast" type="checkbox"> Повышенный контраст</label>
+        <label class="setting-row"><input id="pauseReduceMotion" type="checkbox"> Уменьшить анимации</label><label class="setting-row"><input id="pauseCinematicSound" type="checkbox" checked> Звуковые акценты между главами</label>
+        <button id="settingsBackPauseBtn" class="menu-option">← Назад к паузе</button>
+      </div>
+    </section>
+  </div>
+  <script src="story.js"></script>
+  <script src="game.js"></script>
+</body>
+</html>
